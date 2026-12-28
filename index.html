@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LENO Restaurant &amp; Cafe</title>
+  <meta name="description" content="LENO Restaurant &amp; Cafe — المنيو، الدفع بسهولة، وتابعنا على فيسبوك.">
+  <meta name="theme-color" content="#F8EFDE">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Open Graph: استبدل قيم og:image وog:url بعنوان مطلق بعد رفع الصفحة إلى الدومين النهائي. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LENO Restaurant &amp; Cafe">
+  <meta property="og:title" content="LENO Restaurant &amp; Cafe">
+  <meta property="og:description" content="المنيو، الدفع بسهولة، وتابعنا على فيسبوك.">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="لوجو مطعم وكافيه لينو">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LENO Restaurant &amp; Cafe">
+  <meta name="twitter:description" content="المنيو، الدفع بسهولة، وتابعنا على فيسبوك.">
+  <meta name="twitter:image" content="og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+  <noscript>
+    <style>
+      .copy-btn { display: none !important; }
+      .copy-hint[hidden] { display: block !important; }
+    </style>
+  </noscript>
+
+  <style>
+    /* ============================================================
+       LENO — "طلبك على الصينية"
+       Palette, type and spacing are driven by the logo and brief.
+       ============================================================ */
+    :root {
+      --paper: #F8EFDE;        /* sampled from the logo's own background */
+      --cream: #F7E8C8;
+      --card: #FFF5DD;
+      --navy: #14213D;
+      --navy-hi: #1D2F54;
+      --red: #B52B2E;
+      --wood: #9A5B32;
+      --orange: #E08A2B;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --border: 2px;
+      --hard-shadow: 5px 5px 0 var(--red);
+      --font-head: "Reem Kufi", "Alexandria", "Segoe UI", Tahoma, sans-serif;
+      --font-body: "Alexandria", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-width: 280px;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip; }
+    }
+
+    h1, h2, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    img, svg { max-width: 100%; }
+    [hidden] { display: none !important; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .svg-defs {
+      position: absolute;
+      width: 0; height: 0;
+      overflow: hidden;
+    }
+
+    /* ---------- Paper backdrop: 4% SVG grain on the logo cream ---------- */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: var(--paper);
+    }
+
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    /* ---------- Page column (mobile first: one column, 440px max, 20px margins) ---------- */
+    .page {
+      width: calc(100% - 40px);
+      max-width: 440px;
+      margin-inline: auto;
+      padding-block: 10px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ---------- Intro: the logo inside a drawn arch ---------- */
+    .hero {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .arch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 440 / 450;
+    }
+
+    .logo-wrap {
+      position: absolute;
+      left: -10%;
+      top: -5.54%;
+      width: 120%;              /* shown larger than the column so the artwork fills the arch */
+      z-index: 1;
+      animation: logoRise .68s .3s both;
+    }
+
+    .logo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 0;
+      -webkit-user-drag: none;
+      user-select: none;
+      /* The logo file is a square with wide cream margins around the artwork.
+         This soft mask melts only that empty margin into the paper grain, so no
+         square edge ever shows; the artwork itself (max radius .67) stays opaque. */
+      -webkit-mask-image: radial-gradient(ellipse 50% 55% at 50% 49%, #000 74%, transparent 100%);
+      mask-image: radial-gradient(ellipse 50% 55% at 50% 49%, #000 74%, transparent 100%);
+    }
+
+    /* Three steam wisps sit over the coffee cup using percentages of the logo image. */
+    .logo__steam {
+      position: absolute;
+      left: 52.5%;
+      top: 25.8%;
+      width: 12.5%;
+      height: 14.5%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .logo__steam path {
+      fill: none;
+      stroke-width: 2.7;
+      stroke-linecap: round;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: logoSteam 3.6s var(--ease) infinite;
+    }
+
+    .logo__steam path:nth-child(1) { stroke: var(--orange); animation-delay: -2.4s; }
+    .logo__steam path:nth-child(2) { stroke: var(--card); animation-delay: -1.2s; }
+    .logo__steam path:nth-child(3) { stroke: var(--orange); }
+
+    .arch {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .arch__line {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawArch .9s var(--ease) both;
+    }
+
+    .arch__main .arch__line { stroke: var(--navy); }
+    .arch__shadow .arch__line { stroke: var(--red); }
+
+    .arch__inner {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .8;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawArch .95s var(--ease) .12s both;
+    }
+
+    .arch__ornaments {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: ornamentsIn .45s var(--ease) .5s both;
+    }
+
+    /* ---------- Welcome line ---------- */
+    .welcome {
+      position: relative;
+      z-index: 3;
+      margin: -10px 0 18px;
+      padding-inline: 2px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: clamp(20px, 5.4vw, 25px);
+      line-height: 1.7;
+      color: var(--navy);
+      text-align: center;
+      text-wrap: balance;
+      animation: welcomeIn .55s var(--ease) .8s both;
+    }
+
+    /* ---------- Cards column ---------- */
+    .serve {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Warm pool of colour and two slowly turning lotuses live behind the cards,
+       inside a clipped layer that never reaches the logo image: the logo's cream
+       rectangle therefore stays invisible and nothing causes sideways scrolling. */
+    .serve__decor {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: -20px;
+      right: -20px;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 48%, rgba(0, 0, 0, .55) 78%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 48%, rgba(0, 0, 0, .55) 78%, transparent 100%);
+    }
+
+    .serve__decor::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(58% 54% at 50% 50%, rgba(247, 232, 200, .96) 0%, rgba(247, 232, 200, .56) 54%, rgba(247, 232, 200, 0) 80%);
+    }
+
+    .lotus-bg {
+      position: absolute;
+      height: auto;
+      color: var(--navy);
+      opacity: .08;
+      animation: lotusSpin 40s linear infinite;
+      transform-origin: 50% 50%;
+    }
+
+    .lotus-bg--one {
+      width: clamp(210px, 55vw, 300px);
+      top: 24px;
+      left: -100px;
+    }
+
+    .lotus-bg--two {
+      width: clamp(170px, 44vw, 240px);
+      right: -82px;
+      bottom: 24px;
+      animation-direction: reverse;
+    }
+
+    .dish {
+      width: 100%;
+      animation: serveIn .42s var(--enter-delay, 1s) both;
+    }
+
+    /* ---------- Shared interactive card surface ---------- */
+    .order {
+      position: relative;
+      display: block;
+      width: 100%;
+      color: var(--navy);
+      text-align: right;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--press-y, 0px));
+      transition: transform .45s var(--ease), box-shadow .18s var(--ease), filter .18s var(--ease);
+      will-change: transform;
+    }
+
+    .order.is-tilting,
+    .order.is-pressed {
+      transition-duration: .14s, .18s, .18s;
+    }
+
+    .order.is-pressed { --press-y: 5px; }
+
+    .order:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 5px;
+    }
+
+    .order__shine {
+      position: absolute;
+      z-index: 3;
+      top: -25%;
+      bottom: -25%;
+      left: 0;
+      width: 34%;
+      pointer-events: none;
+      background: linear-gradient(100deg, rgba(255, 245, 221, 0) 0%, rgba(255, 245, 221, .08) 40%, rgba(255, 245, 221, .2) 50%, rgba(255, 245, 221, .08) 60%, rgba(255, 245, 221, 0) 100%);
+      transform: translateX(-160%) skewX(-18deg);
+      animation: menuShine 6s var(--ease) 2s infinite;
+    }
+
+    /* ---------- Menu card: navy arch, a cloche and its steam ---------- */
+    .order--menu {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      min-height: 252px;
+      padding: 52px 24px 22px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 50% 50% 26px 26px / 34% 34% 26px 26px;
+      box-shadow: var(--hard-shadow);
+    }
+
+    .order--menu::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      z-index: 1;
+      border: 1px solid rgba(255, 245, 221, .26);
+      border-radius: 50% 50% 20px 20px / 34% 34% 20px 20px;
+      pointer-events: none;
+    }
+
+    .order--menu.is-pressed {
+      box-shadow: 0 0 0 0 rgba(181, 43, 46, 0);
+    }
+
+    .menu-card__crest {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      color: var(--orange);
+    }
+
+    .menu-card__crest svg { display: block; width: 54px; height: 12px; }
+
+    .menu-card__text {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    .menu-card__title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(25px, 7.4vw, 34px);
+      line-height: 1.35;
+      color: var(--card);
+      white-space: nowrap;
+    }
+
+    .menu-card__sub {
+      margin-top: 2px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(13px, 3.7vw, 15.5px);
+      line-height: 1.65;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    .menu-card__arrow {
+      margin-top: 12px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+      border: 1.5px solid rgba(255, 245, 221, .55);
+      border-radius: 50%;
+      transition: transform .35s var(--ease), background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+    }
+
+    .menu-card__arrow svg { width: 18px; height: 18px; display: block; }
+
+    .order--menu:hover .menu-card__arrow,
+    .order--menu:focus-visible .menu-card__arrow {
+      color: var(--navy);
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: translate(-2px, -2px);
+    }
+
+    .cloche {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: clamp(90px, 28vw, 138px);
+      flex: none;
+    }
+
+    .cloche svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+    .cloche__lid {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      transition: transform .5s var(--ease);
+    }
+
+    .cloche__steam path {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    .order--menu:hover .cloche__lid,
+    .order--menu:focus-visible .cloche__lid {
+      transform: translateY(-9px) rotate(-4deg);
+    }
+
+    .order--menu:hover .cloche__steam path,
+    .order--menu:focus-visible .cloche__steam path {
+      animation: clocheSteam 1.9s var(--ease) infinite;
+    }
+
+    .order--menu:hover .cloche__steam path:nth-child(2),
+    .order--menu:focus-visible .cloche__steam path:nth-child(2) { animation-delay: .28s; }
+
+    .order--menu:hover .cloche__steam path:nth-child(3),
+    .order--menu:focus-visible .cloche__steam path:nth-child(3) { animation-delay: .56s; }
+
+    /* ---------- Payment card: a restaurant cheque with a serrated foot ---------- */
+    .shake-host { width: 100%; }
+
+    .shake-host.is-shaking { animation: chequeShake .34s var(--ease); }
+
+    .order--pay {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 21px;
+      filter: drop-shadow(5px 5px 0 var(--red));
+    }
+
+    .order--pay.is-pressed {
+      filter: drop-shadow(0 0 0 rgba(181, 43, 46, 0));
+    }
+
+    .cheque-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .pay-head,
+    .pay-chips,
+    .pay-amount,
+    .copy-btn,
+    .copy-hint {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pay-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(22px, 6.4vw, 28px);
+      line-height: 1.35;
+      color: var(--navy);
+    }
+
+    .pay-mark {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: var(--wood);
+      border: 1.5px solid rgba(20, 33, 61, .28);
+      border-radius: 50%;
+    }
+
+    .pay-mark svg { width: 21px; height: 18px; display: block; }
+
+    .pay-chips {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pay-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 3px 8px;
+      direction: ltr;
+      background: var(--card);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 9px;
+      box-shadow: 2px 2px 0 rgba(20, 33, 61, .16);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(11.5px, 3.1vw, 12.5px);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .pay-chip svg { width: 15px; height: 15px; flex: none; display: block; }
+    .pay-chip--insta svg { color: var(--red); }
+    .pay-chip--cash svg { color: var(--wood); }
+
+    .pay-amount {
+      margin-top: 8px;
+      padding: 3px 8px 4px;
+      display: flex;
+      justify-content: center;
+      background: rgba(247, 232, 200, .52);
+      border-top: 1.5px dashed rgba(20, 33, 61, .28);
+      border-bottom: 1.5px dashed rgba(20, 33, 61, .28);
+    }
+
+    .pay-number {
+      display: block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(28px, 8.5vw, 37px);
+      line-height: 1.35;
+      letter-spacing: .015em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+      white-space: nowrap;
+      -webkit-user-select: all;
+      user-select: all;
+      -webkit-touch-callout: default;
+      touch-action: auto;
+    }
+
+    .copy-btn {
+      margin-top: 9px;
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--navy);
+      color: var(--card);
+      border: 2px solid var(--navy);
+      border-radius: 13px;
+      box-shadow: 3px 3px 0 var(--red);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.4;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .25s var(--ease), box-shadow .18s var(--ease), background-color .25s var(--ease);
+    }
+
+    .copy-btn__icon { width: 20px; height: 20px; flex: none; color: var(--orange); display: block; }
+
+    .copy-btn:hover { background: var(--navy-hi); }
+
+    .copy-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 0 rgba(181, 43, 46, 0);
+      background: var(--navy-hi);
+    }
+
+    .copy-btn:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .copy-hint {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--red);
+      text-align: center;
+    }
+
+    /* Red circular "copied" seal that lands on the cheque and leaves after 2s. */
+    .copy-stamp {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      width: 102px;
+      height: 102px;
+      margin: -51px 0 0 -51px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      color: var(--red);
+      background: var(--card);
+      border: 2.5px solid var(--red);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--red);
+      transform: rotate(-10deg);
+    }
+
+    .copy-stamp__spark { width: 26px; height: 9px; display: block; color: var(--red); }
+
+    .copy-stamp__text {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 21px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .copy-stamp.is-visible {
+      visibility: visible;
+      animation: stampDrop .45s var(--ease) both, stampExit .35s var(--ease) 1.65s forwards;
+    }
+
+    /* ---------- Facebook card: a punched ticket ---------- */
+    .order--fb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 90px;
+      padding: 15px 30px;
+      filter: drop-shadow(5px 5px 0 var(--red));
+    }
+
+    .order--fb.is-pressed {
+      filter: drop-shadow(0 0 0 rgba(181, 43, 46, 0));
+    }
+
+    .ticket-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .fb-card__main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .fb-card__badge {
+      width: clamp(40px, 11.5vw, 48px);
+      aspect-ratio: 1;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: var(--card);
+      background: var(--red);
+      border: 2px solid var(--navy);
+      border-radius: 50%;
+      box-shadow: 2px 2px 0 rgba(20, 33, 61, .18);
+      transition: transform .35s var(--ease);
+    }
+
+    .fb-card__badge svg { width: 42%; height: auto; display: block; margin-top: 2px; }
+
+    .fb-card__title {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(17.5px, 5.4vw, 23px);
+      line-height: 1.45;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .fb-card__arrow {
+      position: relative;
+      z-index: 1;
+      width: clamp(31px, 8.6vw, 36px);
+      aspect-ratio: 1;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: var(--card);
+      background: var(--navy);
+      border-radius: 50%;
+      transition: transform .35s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+    }
+
+    .fb-card__arrow svg { width: 17px; height: 17px; display: block; }
+
+    .order--fb:hover .fb-card__badge,
+    .order--fb:focus-visible .fb-card__badge { transform: rotate(-6deg) scale(1.05); }
+
+    .order--fb:hover .fb-card__arrow,
+    .order--fb:focus-visible .fb-card__arrow {
+      color: var(--navy);
+      background: var(--orange);
+      transform: translate(-2px, -2px);
+    }
+
+    /* ---------- Closing: lotus + coffee bean + name ---------- */
+    .closing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+      color: var(--navy);
+    }
+
+    .closing__ornament { display: block; width: 172px; height: 28px; overflow: visible; }
+
+    .closing__name {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: .01em;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    /* ---------- Keyframes ---------- */
+    @keyframes drawArch {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ornamentsIn {
+      from { opacity: 0; transform: scale(.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes logoRise {
+      0% { opacity: 0; transform: translateY(30px) scale(.94); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+      62% { opacity: 1; transform: translateY(-6px) scale(1.014); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+      82% { opacity: 1; transform: translateY(2px) scale(.997); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes welcomeIn {
+      from { opacity: 0; clip-path: inset(0 0 0 100%); transform: translateX(-8px); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); }
+    }
+
+    @keyframes serveIn {
+      0% { opacity: 0; transform: translateY(-26px) scale(.96); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+      68% { opacity: 1; transform: translateY(3px) scale(1.008); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+      84% { transform: translateY(-2px) scale(.998); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes logoSteam {
+      0% { opacity: 0; transform: translateY(6px) scaleY(.68); }
+      24% { opacity: .95; }
+      66% { opacity: .72; }
+      100% { opacity: 0; transform: translateY(-13px) scaleY(1.16); }
+    }
+
+    @keyframes clocheSteam {
+      0% { opacity: 0; transform: translateY(6px) scaleY(.66); }
+      32% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-13px) scaleY(1.08); }
+    }
+
+    @keyframes lotusSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes menuShine {
+      0%, 13% { transform: translateX(-160%) skewX(-18deg); }
+      45%, 100% { transform: translateX(470%) skewX(-18deg); }
+    }
+
+    @keyframes chequeShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-2px) rotate(-.5deg); }
+      40% { transform: translateX(2px) rotate(.45deg); }
+      60% { transform: translateX(-1.5px) rotate(-.3deg); }
+      80% { transform: translateX(1px) rotate(.2deg); }
+    }
+
+    @keyframes stampDrop {
+      0% { opacity: 0; transform: translateY(-42px) scale(1.4) rotate(-22deg); }
+      56% { opacity: 1; transform: translateY(3px) scale(.94) rotate(-8deg); }
+      76% { transform: translateY(-2px) scale(1.03) rotate(-11deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-10deg); }
+    }
+
+    @keyframes stampExit {
+      from { opacity: 1; transform: translateY(0) scale(1) rotate(-10deg); }
+      to { opacity: 0; transform: translateY(5px) scale(.96) rotate(-7deg); }
+    }
+
+    /* ---------- Small phones (still 20px side margins) ---------- */
+    @media (max-width: 359px) {
+      .order--menu { padding: 46px 18px 18px; gap: 4px; min-height: 228px; }
+      .cloche { width: 86px; }
+      .menu-card__title { font-size: 24px; }
+      .menu-card__sub { font-size: 12.5px; }
+      .menu-card__arrow { width: 34px; height: 34px; margin-top: 10px; }
+      .order--pay { padding-inline: 18px; }
+      .pay-chip { padding: 4px 7px; gap: 4px; font-size: 11px; }
+      .pay-chip svg { width: 13px; height: 13px; }
+      .order--fb { padding-inline: 25px; gap: 4px; }
+      .fb-card__main { gap: 8px; }
+      .fb-card__title { font-size: 17px; }
+      .fb-card__arrow { width: 29px; }
+    }
+
+    /* ---------- Desktop: logo in one half, cards in the other, within one viewport ---------- */
+    @media (min-width: 900px) {
+      .page {
+        width: min(100% - 56px, 988px);
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-block: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 460px) minmax(0, 440px);
+        justify-content: center;
+        align-items: center;
+        column-gap: clamp(24px, 4.2vw, 76px);
+      }
+
+      .stage { align-self: center; }
+      .welcome { margin-bottom: 0; font-size: clamp(21px, 1.75vw, 25px); }
+      .serve__decor { left: -24px; right: -60px; }
+      .lotus-bg--one { width: 310px; top: 8px; left: -96px; }
+      .lotus-bg--two { width: 260px; bottom: 8px; right: -70px; }
+    }
+
+    @media (min-width: 900px) and (max-height: 720px) {
+      .page { padding-block: 8px; }
+      .serve { gap: 10px; }
+      .order--menu { min-height: 236px; }
+      .order--pay { padding-top: 14px; padding-bottom: 20px; }
+      .order--fb { min-height: 82px; }
+      .closing { gap: 3px; }
+      .closing__ornament { width: 148px; height: 24px; }
+    }
+
+    /* ---------- Reduced motion: stop every loop and show final states at once ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .arch__line, .arch__inner, .arch__ornaments, .logo-wrap, .welcome, .dish { animation: none !important; }
+      .arch__line, .arch__inner { stroke-dashoffset: 0 !important; }
+      .arch__ornaments, .logo-wrap, .welcome, .dish { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+      .logo__steam path { animation: none !important; opacity: .92 !important; transform: none !important; }
+      .lotus-bg, .order__shine, .cloche__steam path { animation: none !important; }
+      .order__shine { display: none; }
+      .cloche__steam path { opacity: 0 !important; }
+      .cloche__lid, .order, .menu-card__arrow, .fb-card__badge, .fb-card__arrow, .copy-btn { transition: none !important; }
+      .order--menu:hover .cloche__steam path,
+      .order--menu:focus-visible .cloche__steam path { opacity: .9 !important; }
+      .order--menu:hover .cloche__lid,
+      .order--menu:focus-visible .cloche__lid { transform: translateY(-7px) rotate(-3deg) !important; }
+      .shake-host.is-shaking { animation: none !important; }
+      .copy-stamp.is-visible { animation: none !important; opacity: 1 !important; transform: rotate(-10deg) !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared line icons (uniform 2px strokes) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 17 7 7"/><path d="M15 7H7v8"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="8" width="12" height="12" rx="2.5"/>
+      <path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>
+    </symbol>
+    <symbol id="icon-instapay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h12m-3-3 3 3-3 3"/><path d="M20 16H8m3-3-3 3 3 3"/>
+    </symbol>
+    <symbol id="icon-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
+      <circle cx="12" cy="12" r="2.5"/><path d="M6.2 12h.01M17.8 12h.01"/>
+    </symbol>
+    <symbol id="icon-facebook" viewBox="0 0 320 512" fill="currentColor">
+      <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
+    </symbol>
+    <symbol id="icon-lotus" viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 22C11.5 17.5 11.5 10 16 3c4.5 7 4.5 14.5 0 19Z"/>
+      <path d="M16 22c-5.5-1-10-5-12-10.5 6 0 10 3.5 12 10.5Z"/>
+      <path d="M16 22c5.5-1 10-5 12-10.5-6 0-10 3.5-12 10.5Z"/>
+      <path d="M16 22c-6 1-11 0-14.5-2.5C6 18.5 12 19.5 16 22Z"/>
+      <path d="M16 22c6 1 11 0 14.5-2.5C26 18.5 20 19.5 16 22Z"/>
+    </symbol>
+    <symbol id="lotus-rosette" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M100 100C78 77 77 44 100 18c23 26 22 59 0 82Z"/>
+      <path d="M100 100C78 77 77 44 100 18c23 26 22 59 0 82Z" transform="rotate(60 100 100)"/>
+      <path d="M100 100C78 77 77 44 100 18c23 26 22 59 0 82Z" transform="rotate(120 100 100)"/>
+      <path d="M100 100C78 77 77 44 100 18c23 26 22 59 0 82Z" transform="rotate(180 100 100)"/>
+      <path d="M100 100C78 77 77 44 100 18c23 26 22 59 0 82Z" transform="rotate(240 100 100)"/>
+      <path d="M100 100C78 77 77 44 100 18c23 26 22 59 0 82Z" transform="rotate(300 100 100)"/>
+      <path d="M100 100C89 86 89 65 100 51c11 14 11 35 0 49Z" transform="rotate(30 100 100)"/>
+      <path d="M100 100C89 86 89 65 100 51c11 14 11 35 0 49Z" transform="rotate(90 100 100)"/>
+      <path d="M100 100C89 86 89 65 100 51c11 14 11 35 0 49Z" transform="rotate(150 100 100)"/>
+      <path d="M100 100C89 86 89 65 100 51c11 14 11 35 0 49Z" transform="rotate(210 100 100)"/>
+      <path d="M100 100C89 86 89 65 100 51c11 14 11 35 0 49Z" transform="rotate(270 100 100)"/>
+      <path d="M100 100C89 86 89 65 100 51c11 14 11 35 0 49Z" transform="rotate(330 100 100)"/>
+      <circle cx="100" cy="20" r="2.6" fill="currentColor" stroke="none"/>
+      <circle cx="100" cy="20" r="2.6" fill="currentColor" stroke="none" transform="rotate(60 100 100)"/>
+      <circle cx="100" cy="20" r="2.6" fill="currentColor" stroke="none" transform="rotate(120 100 100)"/>
+      <circle cx="100" cy="20" r="2.6" fill="currentColor" stroke="none" transform="rotate(180 100 100)"/>
+      <circle cx="100" cy="20" r="2.6" fill="currentColor" stroke="none" transform="rotate(240 100 100)"/>
+      <circle cx="100" cy="20" r="2.6" fill="currentColor" stroke="none" transform="rotate(300 100 100)"/>
+      <circle cx="100" cy="100" r="13"/>
+      <circle cx="100" cy="100" r="5"/>
+    </symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="page">
+    <div class="stage">
+      <section class="hero">
+        <div class="arch-wrap">
+          <div class="logo-wrap">
+            <img class="logo" src="logo.webp" width="1024" height="1024" alt="لوجو مطعم وكافيه لينو" fetchpriority="high" decoding="async">
+            <svg class="logo__steam" viewBox="0 0 52 60" fill="none" aria-hidden="true" focusable="false">
+              <path d="M10 56C4 47 15 41 10 32 6 25 12 19 9 10"/>
+              <path d="M25 56C19 47 30 41 25 32 21 25 27 19 24 10"/>
+              <path d="M40 56C34 47 45 41 40 32 36 25 42 19 39 10"/>
+            </svg>
+          </div>
+
+          <svg class="arch" viewBox="0 0 440 450" fill="none" aria-hidden="true" focusable="false">
+            <g class="arch__shadow" transform="translate(5 5)">
+              <path class="arch__line" pathLength="1" d="M26 444V234C26 136 66 71 108 58C150 46 194 36 220 12"/>
+              <path class="arch__line" pathLength="1" d="M414 444V234C414 136 374 71 332 58C290 46 246 36 220 12"/>
+            </g>
+            <g class="arch__main">
+              <path class="arch__line" pathLength="1" d="M26 444V234C26 136 66 71 108 58C150 46 194 36 220 12"/>
+              <path class="arch__line" pathLength="1" d="M414 444V234C414 136 374 71 332 58C290 46 246 36 220 12"/>
+            </g>
+            <path class="arch__inner" pathLength="1" d="M53 420V238C53 158 84 100 122 86C156 70 196 62 220 40C244 62 284 70 318 86C356 100 387 158 387 238V420"/>
+            <g class="arch__ornaments">
+              <path d="M220 1 229 12 220 23 211 12Z" fill="#E08A2B" stroke="#14213D" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="26" cy="260" r="5.5" fill="#E08A2B" stroke="#14213D" stroke-width="2"/>
+              <circle cx="414" cy="260" r="5.5" fill="#E08A2B" stroke="#14213D" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <h1 class="welcome">أهلاً بيك في لينو.. تحب تبدأ بإيه؟</h1>
+    </div>
+
+    <div class="serve">
+      <div class="serve__decor" aria-hidden="true">
+        <svg class="lotus-bg lotus-bg--one" width="200" height="200" viewBox="0 0 200 200" focusable="false"><use href="#lotus-rosette"/></svg>
+        <svg class="lotus-bg lotus-bg--two" width="200" height="200" viewBox="0 0 200 200" focusable="false"><use href="#lotus-rosette"/></svg>
+      </div>
+
+      <!-- 1 · The menu: the biggest card, an arched navy platter -->
+      <div class="dish" style="--enter-delay: 1s">
+        <a class="order order--menu" href="https://menu2-khaki.vercel.app/" target="_blank" rel="noopener" data-tilt aria-label="شوف المنيو — كل الأكل والمشروبات (يفتح في تبويب جديد)">
+          <span class="order__shine" aria-hidden="true"></span>
+          <span class="menu-card__crest" aria-hidden="true">
+            <svg viewBox="0 0 54 12" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3 6h15M36 6h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M27 1.5 32 6l-5 4.5L22 6Z" fill="currentColor"/>
+              <circle cx="19" cy="6" r="1.3" fill="currentColor"/><circle cx="35" cy="6" r="1.3" fill="currentColor"/>
+            </svg>
+          </span>
+
+          <div class="menu-card__text">
+            <h2 class="menu-card__title">شوف المنيو</h2>
+            <p class="menu-card__sub">كل الأكل والمشروبات</p>
+            <span class="menu-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg>
+            </span>
+          </div>
+
+          <span class="cloche" aria-hidden="true">
+            <svg viewBox="0 0 140 140" fill="none" aria-hidden="true" focusable="false">
+              <ellipse cx="70" cy="112" rx="58" ry="10.5" stroke="#FFF5DD" stroke-width="2.4"/>
+              <ellipse cx="70" cy="112" rx="39" ry="5" stroke="#FFF5DD" stroke-width="1.8" opacity=".35"/>
+              <g class="cloche__lid">
+                <path d="M27 102C27 72 45 49 70 49s43 23 43 53Z" fill="#FFF5DD" fill-opacity=".05" stroke="#FFF5DD" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M37 92c2-20 14-33 27-37" stroke="#E08A2B" stroke-width="2" stroke-linecap="round"/>
+                <path d="M70 49v-6" stroke="#FFF5DD" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="70" cy="36" r="7" fill="#E08A2B" stroke="#FFF5DD" stroke-width="2.2"/>
+                <path d="M22 102h96" stroke="#FFF5DD" stroke-width="2.8" stroke-linecap="round"/>
+              </g>
+              <g class="cloche__steam">
+                <path d="M51 99c-6-10 5-15 0-25-4-8 3-14 1-24" stroke="#E08A2B" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M70 99c-7-11 6-17 0-29-5-9 3-16 0-27" stroke="#FFF5DD" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M89 99c-6-10 5-15 0-25-4-8 3-14 1-24" stroke="#E08A2B" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- 2 · Payment: a cheque with a serrated foot, badges, number and copy button -->
+      <div class="dish" style="--enter-delay: 1.15s">
+        <div class="shake-host" id="cheque-shake">
+          <section class="order order--pay" data-tilt aria-labelledby="pay-title">
+            <svg class="cheque-bg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 2H388Q398 2 398 12V238L387 248L376 238L365 248L354 238L343 248L332 238L321 248L310 238L299 248L288 238L277 248L266 238L255 248L244 238L233 248L222 238L211 248L200 238L189 248L178 238L167 248L156 238L145 248L134 238L123 248L112 238L101 248L90 238L79 248L68 238L57 248L46 238L35 248L24 238L13 248L2 238V12Q2 2 12 2Z" fill="#FFF5DD" stroke="#14213D" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+
+            <div class="pay-head">
+              <h2 class="pay-title" id="pay-title">ادفع بسهولة</h2>
+              <span class="pay-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 26" aria-hidden="true" focusable="false"><use href="#icon-lotus"/></svg>
+              </span>
+            </div>
+
+            <ul class="pay-chips" aria-label="طرق الدفع">
+              <li class="pay-chip pay-chip--insta">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-instapay"/></svg>
+                <span>InstaPay</span>
+              </li>
+              <li class="pay-chip pay-chip--cash">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-cash"/></svg>
+                <span>Vodafone Cash</span>
+              </li>
+            </ul>
+
+            <div class="pay-amount">
+              <span class="pay-number" id="pay-number" dir="ltr" lang="en">01098302835</span>
+            </div>
+
+            <button class="copy-btn" id="copy-btn" type="button">
+              <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-copy"/></svg>
+              <span>انسخ الرقم</span>
+            </button>
+
+            <p class="copy-hint" id="copy-hint" hidden>اضغط مطولاً للنسخ</p>
+
+            <div class="copy-stamp" id="copy-stamp" aria-hidden="true">
+              <svg class="copy-stamp__spark" viewBox="0 0 30 10" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M15 0l1.2 3.8L20 5l-3.8 1.2L15 10l-1.2-3.8L10 5l3.8-1.2z"/>
+                <circle cx="5" cy="5" r="1.6"/><circle cx="25" cy="5" r="1.6"/>
+              </svg>
+              <span class="copy-stamp__text">تم النسخ</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 3 · Facebook: a ticket with two punched side holes -->
+      <div class="dish" style="--enter-delay: 1.3s">
+        <a class="order order--fb" href="https://www.facebook.com/share/1ACFTdCyD9/" target="_blank" rel="noopener" data-tilt aria-label="تابعنا على فيسبوك (يفتح في تبويب جديد)">
+          <svg class="ticket-bg" viewBox="0 0 400 92" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+            <path d="M14 2H386Q398 2 398 14V32A16 16 0 0 0 398 64V78Q398 90 386 90H14Q2 90 2 78V64A16 16 0 0 1 2 32V14Q2 2 14 2Z" fill="#FFF5DD" stroke="#14213D" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+
+          <span class="fb-card__main">
+            <span class="fb-card__badge" aria-hidden="true">
+              <svg viewBox="0 0 320 512" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg>
+            </span>
+            <h2 class="fb-card__title">تابعنا على فيسبوك</h2>
+          </span>
+
+          <span class="fb-card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Closing: small lotus + coffee bean divider and the brand line -->
+      <footer class="closing">
+        <svg class="closing__ornament" viewBox="0 0 180 30" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 15h46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+          <circle cx="56" cy="15" r="2" fill="#B52B2E"/>
+          <path d="M126 15h50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+          <circle cx="122" cy="15" r="2" fill="#E08A2B"/>
+          <g transform="translate(62 2)">
+            <path d="M18 22C13 17 13 9 18 2c5 7 5 15 0 20Z" fill="#E08A2B" fill-opacity=".9" stroke="#14213D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 22c-6-1-11-5-13-11 6 0 11 4 13 11Z" stroke="#14213D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 22c6-1 11-5 13-11-6 0-11 4-13 11Z" stroke="#14213D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 22c-6 1-12 0-16-3 5-1 11 0 16 3Z" stroke="#14213D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 22c6 1 12 0 16-3-5-1-11 0-16 3Z" stroke="#14213D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 25h12" stroke="#14213D" stroke-width="1.7" stroke-linecap="round" opacity=".55"/>
+          </g>
+          <g transform="translate(104 5) rotate(22 8 10)" stroke="#9A5B32" stroke-width="1.8">
+            <ellipse cx="8" cy="10" rx="5.6" ry="9"/>
+            <path d="M8 2.5C4.8 6 11.2 14 8 17.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <p class="closing__name">LENO Restaurant &amp; Cafe</p>
+      </footer>
+    </div>
+  </main>
+  <p class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const NUMBER = '01098302835';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* Press state: every card dips 5px while touched. */
+      const cards = Array.from(document.querySelectorAll('.order'));
+      const clearPressed = () => cards.forEach((card) => card.classList.remove('is-pressed'));
+
+      document.addEventListener('pointerdown', (event) => {
+        const target = event.target instanceof Element ? event.target.closest('.order') : null;
+        if (!target) return;
+        clearPressed();
+        target.classList.add('is-pressed');
+      }, { passive: true });
+
+      ['pointerup', 'pointercancel', 'blur'].forEach((type) => {
+        window.addEventListener(type, clearPressed, { passive: true });
+      });
+
+      /* 3D tilt on mouse: never more than 4 degrees; off for touch and reduced motion. */
+      const tiltCards = Array.from(document.querySelectorAll('[data-tilt]'));
+      const resetTilt = (card) => {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      };
+
+      tiltCards.forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+          const ry = Math.max(-4, Math.min(4, (px - 0.5) * 8));
+          const rx = Math.max(-4, Math.min(4, (0.5 - py) * 8));
+          card.classList.add('is-tilting');
+          card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', () => resetTilt(card));
+        card.addEventListener('pointercancel', () => resetTilt(card));
+      });
+
+      const onMotionPreferenceChange = () => tiltCards.forEach(resetTilt);
+      if (typeof reduceMotion.addEventListener === 'function') {
+        reduceMotion.addEventListener('change', onMotionPreferenceChange);
+      } else if (typeof reduceMotion.addListener === 'function') {
+        reduceMotion.addListener(onMotionPreferenceChange);
+      }
+
+      /* Copy the number: Clipboard API, then selection + execCommand for in-app browsers.
+         If both fail, the number stays selected and the page shows "اضغط مطولاً للنسخ". */
+      const copyBtn = document.getElementById('copy-btn');
+      const numberEl = document.getElementById('pay-number');
+      const stamp = document.getElementById('copy-stamp');
+      const hint = document.getElementById('copy-hint');
+      const live = document.getElementById('live');
+      const shake = document.getElementById('cheque-shake');
+
+      if (!copyBtn || !numberEl) return;
+
+      let stampTimer = 0;
+      let liveTimer = 0;
+
+      const announce = (message) => {
+        if (!live) return;
+        window.clearTimeout(liveTimer);
+        live.textContent = '';
+        liveTimer = window.setTimeout(() => { live.textContent = message; }, 40);
+      };
+
+      const selectNumber = () => {
+        try {
+          const selection = window.getSelection();
+          if (!selection) return;
+          const range = document.createRange();
+          range.selectNodeContents(numberEl);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        } catch (error) { /* selection is only a fallback affordance */ }
+      };
+
+      const legacyCopy = () => {
+        let copied = false;
+
+        // 1) Select the visible number, exactly as the visitor sees it.
+        try {
+          const selection = window.getSelection();
+          if (selection) {
+            const range = document.createRange();
+            range.selectNodeContents(numberEl);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            copied = document.execCommand('copy');
+            if (copied) selection.removeAllRanges();
+          }
+        } catch (error) { copied = false; }
+
+        if (copied) return true;
+
+        // 2) Some in-app browsers refuse execCommand on a span; try a temporary field.
+        let field = null;
+        try {
+          field = document.createElement('textarea');
+          field.value = NUMBER;
+          field.setAttribute('readonly', '');
+          field.setAttribute('aria-hidden', 'true');
+          field.style.cssText = 'position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0;';
+          document.body.appendChild(field);
+          field.focus({ preventScroll: true });
+          field.select();
+          field.setSelectionRange(0, NUMBER.length);
+          copied = document.execCommand('copy');
+        } catch (error) { copied = false; }
+
+        if (field && field.parentNode) field.parentNode.removeChild(field);
+
+        if (copied) {
+          try { copyBtn.focus({ preventScroll: true }); } catch (error) { copyBtn.focus(); }
+          return true;
+        }
+
+        // 3) Nothing worked: leave the number highlighted for long-press copy.
+        selectNumber();
+        return false;
+      };
+
+      const showSuccess = () => {
+        if (hint) hint.hidden = true;
+
+        if (stamp) {
+          window.clearTimeout(stampTimer);
+          stamp.classList.remove('is-visible');
+          void stamp.offsetWidth;
+          stamp.classList.add('is-visible');
+          stampTimer = window.setTimeout(() => {
+            stamp.classList.remove('is-visible');
+            if (shake) shake.classList.remove('is-shaking');
+          }, 2000);
+        }
+
+        if (shake) {
+          shake.classList.remove('is-shaking');
+          void shake.offsetWidth;
+          shake.classList.add('is-shaking');
+        }
+
+        announce('تم النسخ');
+
+        if (typeof navigator.vibrate === 'function') {
+          try { navigator.vibrate(25); } catch (error) { /* haptics are optional */ }
+        }
+      };
+
+      const showManual = () => {
+        window.clearTimeout(stampTimer);
+        if (stamp) stamp.classList.remove('is-visible');
+        if (hint) hint.hidden = false;
+        announce('اضغط مطولاً للنسخ');
+      };
+
+      if (shake) {
+        shake.addEventListener('animationend', (event) => {
+          if (event.animationName === 'chequeShake') shake.classList.remove('is-shaking');
+        });
+      }
+
+      const copyNumber = () => {
+        // In-app browsers (Facebook, Instagram, etc.) often expose a broken Clipboard API.
+        const inAppBrowser = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\//i.test(navigator.userAgent || '');
+        const clipboard = navigator.clipboard;
+
+        if (!inAppBrowser && clipboard && typeof clipboard.writeText === 'function' && window.isSecureContext) {
+          clipboard.writeText(NUMBER).then(showSuccess).catch(() => {
+            if (legacyCopy()) showSuccess(); else showManual();
+          });
+          return;
+        }
+
+        if (legacyCopy()) showSuccess(); else showManual();
+      };
+
+      copyBtn.addEventListener('click', copyNumber);
+    })();
+  </script>
+</body>
+</html>
